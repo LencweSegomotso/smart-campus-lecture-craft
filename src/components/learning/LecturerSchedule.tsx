@@ -92,7 +92,7 @@ const LecturerSchedule: React.FC = () => {
               selected={date}
               onSelect={(date) => date && setDate(date)}
               className="rounded-md border pointer-events-auto"
-              components={{ day: renderDay }}
+              components={{ Day: renderDay }}
             />
           </div>
           <div>
