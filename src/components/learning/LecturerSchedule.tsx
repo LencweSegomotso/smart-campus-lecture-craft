@@ -4,6 +4,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, MapPin, Users, BookOpen } from 'lucide-react';
+import { DayProps } from 'react-day-picker';
 
 // Mock schedule data
 const mockScheduleData = [
@@ -66,12 +67,15 @@ const LecturerSchedule: React.FC = () => {
   };
   
   // Custom day render function to show indicators for days with events
-  const renderDay = (day: Date) => {
-    const hasEvent = isDayWithEvent(day);
+  // Update to accept DayProps instead of Date directly
+  const renderDay = (props: DayProps) => {
+    // The date is in props.date, not directly passed
+    const day = props.date;
+    const hasEvent = day ? isDayWithEvent(day) : false;
     
     return (
       <div className="relative flex h-8 w-8 items-center justify-center">
-        {day.getDate()}
+        {day ? day.getDate() : ''}
         {hasEvent && (
           <div className="absolute bottom-1 h-1 w-1 rounded-full bg-campus-blue"></div>
         )}
